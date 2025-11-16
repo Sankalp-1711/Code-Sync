@@ -219,12 +219,22 @@ app.post("/compile", async (req, res) => {
 });
 
 
+// const io = new Server(server, {
+//   cors: {
+//     origin: "http://localhost:3000",
+//     methods: ["GET", "POST"],
+//   },
+// });
+
+// Use CLIENT_URL env for Socket.IO CORS (keep fallback for local dev)
+const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: clientUrl,
     methods: ["GET", "POST"],
   },
 });
+
 
 const userSocketMap = {};  
 const latestCode = {};     
@@ -445,5 +455,10 @@ if (roomDoc && roomDoc.admin && roomDoc.admin === username) {
   });
 });
 
+// const PORT = process.env.PORT || 5000;
+// server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+// ... later ...
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// bind to 0.0.0.0 for cloud hosts
+server.listen(PORT, "0.0.0.0", () => console.log(`Server running on port ${PORT}`));

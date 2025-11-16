@@ -48,7 +48,8 @@ export const initSocket = () => {
   }
 
   const options = {
-    "force new connection": true,
+    //"force new connection": true,
+    forceNew : true,
     reconnectionAttempts: Infinity,
     timeout: 10000,
     transports: ["websocket"],
